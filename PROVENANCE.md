@@ -84,6 +84,47 @@ Origin for all 12 files below: repo `arakelov-positivity-rh-core`, branch `curso
 
 Port verification: the 12 files keep their `ArakelovRH.*` module names and imports verbatim. On v4.15.0 they were chain-compiled in dependency order (each file to an olean against the host's Mathlib) with zero errors, and all six cited terminals printed trio-only from those oleans. The lane is not yet wired into a host library — module renaming / lib coverage is a separate wiring landing if called.
 
+## Lane 7 — Strays: Lindelof quarantined whole + bost-connes gate files (2026-12-01, on branch lane-7-strays; source commit `5a760c8db638774de5eed2c7f9550ff155913447`)
+
+### Part A — lindelof-hypothesis-143, quarantined whole
+
+Origin: repo `lindelof-hypothesis-143`, branch `main`, commit `570770564499be0771dff990ac98709ceab4aec5`. The entire working tree (20 files, `.git` excluded) was copied verbatim into `Quarantine/lindelof-hypothesis-143/` — no edits, no deletions, no cherry-picking. (The source working tree's `README.md` carries a pre-existing October modification relative to that commit; it was copied as it stands.) **Class C, quarantined, citable by nothing, wired into no library:** `lean/RH_implies_Lindelof.lean` declares two axioms — `RH_implies_Lindelof_classical` and `S4_implies_RH_closed` — which quantify over ALL zeros of ζ including the trivial zeros, so the consequent of `S4_implies_RH_closed` (`∀ ρ, riemannZeta ρ = 0 → ρ.re = 1/2`) is false as stated, and the headline `Lindelof_from_S4_X0_143` is assembled from the two axioms and carries no content.
+
+Per file (each: Quarantined whole, Lane 7, 2026-12-01, source commit `570770564499be0771dff990ac98709ceab4aec5`):
+- `Quarantine/lindelof-hypothesis-143/.github/workflows/main.yml`
+- `Quarantine/lindelof-hypothesis-143/.github/workflows/notify-bridge.yml`
+- `Quarantine/lindelof-hypothesis-143/.zenodo.json`
+- `Quarantine/lindelof-hypothesis-143/AGENTS.md` (archived copy of the source repo's own file; it governs nothing in this host)
+- `Quarantine/lindelof-hypothesis-143/CHAIN.md`
+- `Quarantine/lindelof-hypothesis-143/CITATION.cff`
+- `Quarantine/lindelof-hypothesis-143/LICENSE.txt`
+- `Quarantine/lindelof-hypothesis-143/OPERA_LINK.json`
+- `Quarantine/lindelof-hypothesis-143/README.md`
+- `Quarantine/lindelof-hypothesis-143/lakefile.lean`
+- `Quarantine/lindelof-hypothesis-143/lean-toolchain`
+- `Quarantine/lindelof-hypothesis-143/lean/BQF_Standalone.lean`
+- `Quarantine/lindelof-hypothesis-143/lean/C09_P5BridgeStandalone.lean`
+- `Quarantine/lindelof-hypothesis-143/lean/C5_MollifierDef.lean`
+- `Quarantine/lindelof-hypothesis-143/lean/C6_Genus2_0143.lean`
+- `Quarantine/lindelof-hypothesis-143/lean/C7_True_Lindelof.lean`
+- `Quarantine/lindelof-hypothesis-143/lean/README.md`
+- `Quarantine/lindelof-hypothesis-143/lean/RH_implies_Lindelof.lean` (sha256 `1bc76b94a5ebe16e61aac06b739c63ab8be4ff2caadb7d3b0121e6b755d4acc1`, identical to source)
+- `Quarantine/lindelof-hypothesis-143/lean/S4Certificate.lean`
+- `Quarantine/lindelof-hypothesis-143/lean/SieveWitness.lean`
+
+### Part B — bost-connes gate files (Gates M1–M3)
+
+Origin: repo `bost-connes`, branch `main`, commit `e9efbf6ac2b07417e88c7d684234136cf5f6f07f`, source toolchain v4.12.0. Gate files are the four M1–M3 files per the source README's own architecture — the subset that imports Mathlib only. The M4–M8 files (`C07_P5Barrier`, `C08_HeckeTransfer`, `C09_KMSCritical`, `C10_S4Minimal`, `C11_BarrierBypass`) are not gate files and were not copied; neither were `Seal/` (never touched) or the root PDF. All four copies are byte-identical (sha256-verified) and were placed together in `RH/RouteA/` — the unit stays together; Route A's lane already carries the sibling `C06_BostConnes.lean` gate file and Route A is the stated consumer of M3-as-height (Route B's descent also draws on M1–M2; recorded here, the unit was not split).
+
+- `RH/RouteA/Arithmetic.lean` — Gate file (M1 arithmetic base: 143 = 11·13, index, genus, S₄ facts), copied verbatim from `Src/BostConnes/Arithmetic.lean` (sha256 `fb98d66420704b4969be9b7373fac16e1923b510d0505330f044bedf10c3a0de`), Lane 7, 2026-12-01, source commit `e9efbf6ac2b07417e88c7d684234136cf5f6f07f`. Elaboration note: on v4.15.0 the file compiles fully with `maxRecDepth 8192`; under the default 512 the `s4_members_prime` kernel `decide` (Nat.Prime over S₄, worst case 191) exceeds recursion depth. An option-depth artifact, not a proof failure — copied verbatim regardless; raising the option in-file is a repair-landing change, not a copy-landing one. Terminals trio-only, including `gate1_arithmetic_complete` and `s4_members_prime`.
+- `RH/RouteA/Threshold.lean` — Gate file (M3 threshold), copied verbatim from `Src/BostConnes/Threshold.lean` (sha256 `748fe0def64fe404881b402dd4381f58a42c328ef0c87d09380d6f1dda2c4bda`), Lane 7, 2026-12-01, source commit `e9efbf6ac2b07417e88c7d684234136cf5f6f07f`. True contents, as the file states on its face: `C_S4_pos` and `C_S4_threshold_gap` are proved unconditionally; `C_S4_gt_two_sqrt_13` is proved **conditional on the explicit premise** `C_S4_interval_certificate` (the decimal enclosure, a `Prop` definition used as a hypothesis — not an axiom, not proved in the file). All trio-only. The source README's names `C_S4_bounds_CLOSED` / `C_S4_gt_two_sqrt_13_CLOSED` do not exist in the file; the record here follows the file, not the README.
+- `RH/RouteA/C06_ZetaControl.lean` — Gate file (M3 support: ζ control / excess), copied verbatim from `Src/BostConnes/C06_ZetaControl.lean` (sha256 `1230d3d1ef39f1a7be73b08b1d69eecb7ecc50dafdb7eaec28534e852ce7d6cb`), Lane 7, 2026-12-01, source commit `e9efbf6ac2b07417e88c7d684234136cf5f6f07f`. Terminals `bost_connes_threshold`, `bost_connes_excess`, `genus_sq_lt_c0_sq` trio-only.
+- `RH/RouteA/GateM1Certificate.lean` — Gate file by position (the M1 certificate slot), copied verbatim from `Src/BostConnes/GateM1Certificate.lean` (sha256 `9bd140dee9ebccb7c0596bc14f03ee020d7ee635977a086d081ad31e24eda192`), Lane 7, 2026-12-01, source commit `e9efbf6ac2b07417e88c7d684234136cf5f6f07f`. **Recorded as what it is:** a provenance record, per its own header — it does not import the BC6 bridge and proves no gate; its two theorems (`external_bc6_bridge_provenance`, `arakelov_18_atom_certificate`) are `True`-typed and print no axioms. The source README's `gate_m1m3_closed` / `GatesM1M3Certificate.lean` do not exist in the repo. The BC6 terminal itself is `bc6_from_spectral_gap` in Route A (Lane 6), not this file.
+
+### Not copied
+
+Paper shells stay out, per the plan: `Ezekiels-Wheel-Zeta-ZeroFree-` (paper only), `rh-pi10-genus0` (paper + Sage), `lean-theorema-aureum-143` and `theorema-aureum-143` (archive shells). No file from any of them was copied in this lane.
+
 ## Lane 4 — Bridge / P5 copy-in (2026-12-01, copy-only)
 
 - `Certificates.lean` (P5 M5 certificate + source RH predicate) — source repo riemann-hypothesis-four-routes, source file `upstream/P5/Towers/RH/Formalized/Certificates.lean` lines 1–45 (`TheoremaAureum.RiemannHypothesis` line 26; `VALOR_M5` 36; `M5_H1_proved` 38, kernel `decide`), source commit `831af4178102d153b0d2bdcd1dbf72e74965fd79` — landed at `RH/Bridge/Certificates.lean`, Lane 4, copy verbatim (sha256 `22536a66435d71b4c7c6796c140f79b52237b2d1221c5e966c743a7096a26a0e`, byte-identical), 2026-12-01 — gate status: `M5_H1_proved` depends on no axioms; the predicate is the genuine Mathlib statement. In-file note: line 42 `M7_LOCKED : Prop := True` is a placeholder definition, copied as-is, cited by no lane terminal.
