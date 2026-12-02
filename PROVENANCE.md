@@ -129,3 +129,6 @@ DEFAULT-TARGETS, 2026-12-01: lakefile default targets added (@[default_target] o
 
 ## DOI v1.0 (2026-12-01)
 DOI v1.0: version 10.5281/zenodo.24740945, concept 10.5281/zenodo.24740944, release v1.0-unified-four-rh-routes, commit b8d2433, manual mint authorized, coverage: v1.0 copy-complete not build-complete for Routes A/B, REPAIR-AB post-v1.0 makes both build-complete.
+
+## AUDIT-DEBTS (2026-12-01)
+AUDIT-DEBTS, 2026-12-01: OPEN-DEBTS.md added, audit only, no math, no code touched, total 20 debts, Route A 8, Route B 3, Route C 2, Route D 1, Bridge 4, Bost-Connes 2.
