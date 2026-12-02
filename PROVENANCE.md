@@ -84,33 +84,13 @@ Origin for all 12 files below: repo `arakelov-positivity-rh-core`, branch `curso
 
 Port verification: the 12 files keep their `ArakelovRH.*` module names and imports verbatim. On v4.15.0 they were chain-compiled in dependency order (each file to an olean against the host's Mathlib) with zero errors, and all six cited terminals printed trio-only from those oleans. The lane is not yet wired into a host library — module renaming / lib coverage is a separate wiring landing if called.
 
-## Lane 7 — Strays: Lindelof quarantined whole + bost-connes gate files (2026-12-01, on branch lane-7-strays; source commit `5a760c8db638774de5eed2c7f9550ff155913447`)
+## Lane 7 — Strays: Lindelof pointer (quarantined in its own repo) + bost-connes gate files (2026-12-01, on branch lane-7-strays; source commit `5a760c8db638774de5eed2c7f9550ff155913447`)
 
-### Part A — lindelof-hypothesis-143, quarantined whole
+### Part A — Lindelof: quarantined in its own repo (pointer only, NOT copied)
 
-Origin: repo `lindelof-hypothesis-143`, branch `main`, commit `570770564499be0771dff990ac98709ceab4aec5`. The entire working tree (20 files, `.git` excluded) was copied verbatim into `Quarantine/lindelof-hypothesis-143/` — no edits, no deletions, no cherry-picking. (The source working tree's `README.md` carries a pre-existing October modification relative to that commit; it was copied as it stands.) **Class C, quarantined, citable by nothing, wired into no library:** `lean/RH_implies_Lindelof.lean` declares two axioms — `RH_implies_Lindelof_classical` and `S4_implies_RH_closed` — which quantify over ALL zeros of ζ including the trivial zeros, so the consequent of `S4_implies_RH_closed` (`∀ ρ, riemannZeta ρ = 0 → ρ.re = 1/2`) is false as stated, and the headline `Lindelof_from_S4_X0_143` is assembled from the two axioms and carries no content.
+Lindelof quarantined in its own repo: `lindelof-hypothesis-143` @ `570770564499be0771dff990ac98709ceab4aec5`. NOT copied into host. Citable by nothing. Two axioms quantify over all zeros including trivial zeros, `S4_implies_RH_closed` consequent false as stated (its consequent `∀ ρ, riemannZeta ρ = 0 → ρ.re = 1/2` ranges over the trivial zeros too), and the headline `Lindelof_from_S4_X0_143` is assembled from the two axioms and carries no content. Quarantine is by separation: Lindelof stays in its own repo, and this host points at it without containing it.
 
-Per file (each: Quarantined whole, Lane 7, 2026-12-01, source commit `570770564499be0771dff990ac98709ceab4aec5`):
-- `Quarantine/lindelof-hypothesis-143/.github/workflows/main.yml`
-- `Quarantine/lindelof-hypothesis-143/.github/workflows/notify-bridge.yml`
-- `Quarantine/lindelof-hypothesis-143/.zenodo.json`
-- `Quarantine/lindelof-hypothesis-143/AGENTS.md` (archived copy of the source repo's own file; it governs nothing in this host)
-- `Quarantine/lindelof-hypothesis-143/CHAIN.md`
-- `Quarantine/lindelof-hypothesis-143/CITATION.cff`
-- `Quarantine/lindelof-hypothesis-143/LICENSE.txt`
-- `Quarantine/lindelof-hypothesis-143/OPERA_LINK.json`
-- `Quarantine/lindelof-hypothesis-143/README.md`
-- `Quarantine/lindelof-hypothesis-143/lakefile.lean`
-- `Quarantine/lindelof-hypothesis-143/lean-toolchain`
-- `Quarantine/lindelof-hypothesis-143/lean/BQF_Standalone.lean`
-- `Quarantine/lindelof-hypothesis-143/lean/C09_P5BridgeStandalone.lean`
-- `Quarantine/lindelof-hypothesis-143/lean/C5_MollifierDef.lean`
-- `Quarantine/lindelof-hypothesis-143/lean/C6_Genus2_0143.lean`
-- `Quarantine/lindelof-hypothesis-143/lean/C7_True_Lindelof.lean`
-- `Quarantine/lindelof-hypothesis-143/lean/README.md`
-- `Quarantine/lindelof-hypothesis-143/lean/RH_implies_Lindelof.lean` (sha256 `1bc76b94a5ebe16e61aac06b739c63ab8be4ff2caadb7d3b0121e6b755d4acc1`, identical to source)
-- `Quarantine/lindelof-hypothesis-143/lean/S4Certificate.lean`
-- `Quarantine/lindelof-hypothesis-143/lean/SieveWitness.lean`
+Amendment note (David's word, 2026-12-01): Lane 7 as first executed copied the repo's 20 files into `Quarantine/lindelof-hypothesis-143/` (commit `47d25c2ae9d674875a31a82df92c264cc105dce7`). David rejected that form before signing — quarantine by separation, not by copy — and the copy was backed out in full on this branch before any merge. No Lindelof file is in this host.
 
 ### Part B — bost-connes gate files (Gates M1–M3)
 
