@@ -1,8 +1,8 @@
 -- SelfSymmetry/Core.lean
 -- Foundation: import certified brothers from eutheos-property
-import Family.Brothers1419
-import Family.BrothersAnalysis
-import Family.GapHamming
+import RH.RouteD.Family.Brothers1419
+import RH.RouteD.Family.BrothersAnalysis
+import RH.RouteD.Family.GapHamming
 
 namespace SelfSymmetry
 

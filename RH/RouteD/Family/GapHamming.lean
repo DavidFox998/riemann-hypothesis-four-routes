@@ -1,7 +1,7 @@
 /- Sync-lock: inlined from eutheos-property/Family/GapHamming.lean
    Canonical source: DavidFox998/eutheos-property. Mirror changes upstream.
 -/
-import Family.Brothers1419
+import RH.RouteD.Family.Brothers1419
 
 namespace Eutheos
 
