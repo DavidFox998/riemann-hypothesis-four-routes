@@ -123,3 +123,6 @@ Fired by David as FIRE REPAIR-AB (Route A/B wiring), distinct from the Arithmeti
 
 ## LICENSE (2026-12-01)
 LICENSE, 2026-12-01: MIT LICENSE added at repo root, matching deposits, no code touched.
+
+## DEFAULT-TARGETS (2026-12-01)
+DEFAULT-TARGETS, 2026-12-01: lakefile default targets added (@[default_target] on all 11 libs), bare lake build now builds all 11 libs, pre-existing bare-build-noop fixed, no theorem touched.
