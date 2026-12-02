@@ -42,6 +42,9 @@ lean_lib P5Source where
 lean_lib RHP5 where
   roots := #[`RH.P5]
 
+lean_lib RHBridge where
+  roots := #[`RH.Bridge.Certificates, `RH.Bridge.C01_Arakelov]
+
 -- 2026-10-09 roadmap phase1: RHRouteA / RHRouteB wrappers quarantined
 -- (their source files proved deceptive RH-claim artifacts; see QUARANTINE.md).
 
