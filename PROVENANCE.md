@@ -135,3 +135,6 @@ AUDIT-DEBTS, 2026-12-01: OPEN-DEBTS.md added, audit only, no math, no code touch
 
 ## GROWTHBOUND (2026-12-02)
 GROWTHBOUND, 2026-12-02: replacement statement GrowthBound_new authored by David J Fox, verbatim, inserted at RH/Core/Sockets.lean (source: upstream/RouteC/lean/Ingham/ZeroRepulsion.lean line 59), with one gate-forced binder annotation (t : ℝ) — amendment A1 approved by David; old GrowthBound quarantined in-file as false as stated — amendment A2a approved by David — retained only so existing references elaborate, no longer the route's socket; Littlewood engine, not Lindelöf; statement-only, proof still open; rewire of Routes C and D to GrowthBound_new scheduled as future landing A2b, its own fire.
+
+## A2B REWIRE (2026-12-02)
+A2B, 2026-12-02: Routes C and D rewired to GrowthBound_new — Route C implication and RouteC_Bridge restated on the universal cap (∀ C : ℝ, GrowthBound_new C), contradiction by same-scale exp monotonicity (cap applied at C := c₁/2 against ZeroRepulsion's c₁); RH.RouteC abbrev GrowthBoundNew added, routeC_rh and routeD_rh repointed; quarantined old GrowthBound deleted from RH/Core/Sockets.lean, no references remain; the cap remains a hypothesis — D-C1 now statement-closed and rewired, proof still open.

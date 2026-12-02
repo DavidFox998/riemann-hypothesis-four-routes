@@ -7,6 +7,10 @@
 
   Contents: GrowthBound and ZeroRepulsion, copied verbatim,
   character-for-character. No theorems. No proofs. No discharge.
+
+  Amended 2026-12-02: GROWTHBOUND landing replaced GrowthBound with
+  David's authored GrowthBound_new; A2b rewire deleted the quarantined
+  old GrowthBound def (false as stated) once no references remained.
 -/
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -23,17 +27,6 @@ namespace RHRouteC
     GrowthBound, false by Littlewood 1924 Ω-results (see OPEN-DEBTS D-C1). -/
 def GrowthBound_new (C : Real) : Prop :=
   ∀ᶠ (t : ℝ) in Filter.atTop, Complex.abs (riemannZeta (1/2 + (t : ℂ) * Complex.I)) ≤ Real.exp (C * Real.log t / Real.log (Real.log t))
-
-/-- QUARANTINED in-file (amendment A2a, approved by David 2026-12-02) — the
-    original (log t)^2 GrowthBound, Class C, FALSE as stated (Littlewood
-    1924 Ω-results; OPEN-DEBTS D-C1). Retained only so existing references
-    (RH.RouteC abbrev, the Route C implication, Route D's hypothesis)
-    still elaborate. It is NOT the route's socket — the socket is
-    GrowthBound_new above. Removal awaits the A2b rewire landing
-    (separate fire). Do not discharge, do not repair in place. -/
-def GrowthBound : Prop :=
-  ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 2 ≤ t →
-    Complex.abs (riemannZeta (1 / 2 + (t : ℂ) * Complex.I)) ≤ C * (Real.log t) ^ 2
 
 /-- Class B — Littlewood’s theorem in conditional form (gated on an off-line zero). True, discharge incomplete. -/
 def ZeroRepulsion : Prop :=
