@@ -14,10 +14,13 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 
 namespace RHRouteC
 
-/-- Class C — false as stated. Awaits David’s replacement statement. Do not discharge, do not repair in place. -/
-def GrowthBound : Prop :=
-  ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 2 ≤ t →
-    Complex.abs (riemannZeta (1 / 2 + (t : ℂ) * Complex.I)) ≤ C * (Real.log t) ^ 2
+/-- Replacement socket — statement authored by David J Fox (July work:
+    upstream/RouteC/lean/Ingham/ZeroRepulsion.lean, line 59), inserted
+    verbatim 2026-12-02 under FIRE GROWTHBOUND. Statement-only: no proof
+    supplied or claimed; the socket is open. Supersedes the (log t)^2
+    GrowthBound, false by Littlewood 1924 Ω-results (see OPEN-DEBTS D-C1). -/
+def GrowthBound_new (C : Real) : Prop :=
+  ∀ᶠ t in Filter.atTop, Complex.abs (riemannZeta (1/2 + (t : ℂ) * Complex.I)) ≤ Real.exp (C * Real.log t / Real.log (Real.log t))
 
 /-- Class B — Littlewood’s theorem in conditional form (gated on an off-line zero). True, discharge incomplete. -/
 def ZeroRepulsion : Prop :=
