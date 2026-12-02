@@ -126,3 +126,6 @@ LICENSE, 2026-12-01: MIT LICENSE added at repo root, matching deposits, no code 
 
 ## DEFAULT-TARGETS (2026-12-01)
 DEFAULT-TARGETS, 2026-12-01: lakefile default targets added (@[default_target] on all 11 libs), bare lake build now builds all 11 libs, pre-existing bare-build-noop fixed, no theorem touched.
+
+## DOI v1.0 (2026-12-01)
+DOI v1.0: version 10.5281/zenodo.24740945, concept 10.5281/zenodo.24740944, release v1.0-unified-four-rh-routes, commit b8d2433, manual mint authorized, coverage: v1.0 copy-complete not build-complete for Routes A/B, REPAIR-AB post-v1.0 makes both build-complete.
