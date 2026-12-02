@@ -29,3 +29,12 @@ Notes:
 Notes:
 - Route D is not yet rewired: `RH/RouteD/Main.lean` (pre-existing in the lane, unchanged) still imports the upstream copies. Wiring is a separate lane.
 - The repair of the quarantined self-symmetry set is NOT part of this lane; this lane is copy-only.
+
+## Lane 4 — Bridge / P5 copy-in (2026-12-01, copy-only)
+
+- `Certificates.lean` (P5 M5 certificate + source RH predicate) — source repo riemann-hypothesis-four-routes, source file `upstream/P5/Towers/RH/Formalized/Certificates.lean` lines 1–45 (`TheoremaAureum.RiemannHypothesis` line 26; `VALOR_M5` 36; `M5_H1_proved` 38, kernel `decide`), source commit `831af4178102d153b0d2bdcd1dbf72e74965fd79` — landed at `RH/Bridge/Certificates.lean`, Lane 4, copy verbatim (sha256 `22536a66435d71b4c7c6796c140f79b52237b2d1221c5e966c743a7096a26a0e`, byte-identical), 2026-12-01 — gate status: `M5_H1_proved` depends on no axioms; the predicate is the genuine Mathlib statement. In-file note: line 42 `M7_LOCKED : Prop := True` is a placeholder definition, copied as-is, cited by no lane terminal.
+- `C01_Arakelov.lean` (C01 chain head: Arakelov surface definitions) — source file `upstream/P5/Towers/RH/Chain/C01_Arakelov.lean` lines 1–206 (`ArakelovPositivity` 52; `X₀` 63; `GRH_E_143a1` 141), source commit `831af4178102d153b0d2bdcd1dbf72e74965fd79` — landed at `RH/Bridge/C01_Arakelov.lean`, Lane 4, copy verbatim (sha256 `2e833152c3ade33033af31315b115e855ac2fa08179f1ffde32ea757783d0f58`, byte-identical), 2026-12-01 — gate status: helper the certificate file imports; contains 3 opaque placeholder constants copied as-is and disclosed here — `K_143` (line 114, self-described legacy placeholder), `S_weil` (line 131), `L_143a1` (line 135). No lane terminal depends on them; they are not discharged and not hidden.
+
+Notes:
+- Bridge is not yet rewired to Core: `RH/P5/Interface.lean` (pre-existing, unchanged, not a copy target of this lane) still imports the upstream copies. Wiring is a separate lane.
+- The bridge socket `P5_HeckeTransfer_14_OPEN` (Class B–C, OPEN per the audit) is not in the P5 build closure — it is named only in comments in non-closure chain files (C02/C04/C05) — so nothing representing it was copied in this lane.
