@@ -1,5 +1,5 @@
 import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Towers.RH.Chain.C01_Arakelov
+import RH.Bridge.C01_Arakelov
 
 /-!
   ## TheoremaAureum.Certificates
