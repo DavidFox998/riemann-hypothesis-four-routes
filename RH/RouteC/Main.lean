@@ -3,7 +3,7 @@ import RH.RouteC.growthbound
 
 namespace RH.RouteC
 
-abbrev GrowthBound : Prop := RHRouteC.GrowthBound
+abbrev GrowthBoundNew : Prop := ∀ C : ℝ, RHRouteC.GrowthBound_new C
 abbrev ZeroRepulsion : Prop := RHRouteC.ZeroRepulsion
 
 /-- Route C's substantive asymptotic domination theorem. -/
@@ -15,7 +15,7 @@ theorem exp_loglog_dominates_sq
   RHRouteC.exp_loglog_dominates_sq C c₁ hC hc₁
 
 /-- The concrete Route C implication, adapted to the canonical RH predicate. -/
-theorem routeC_rh (hG : GrowthBound) (hR : ZeroRepulsion) :
+theorem routeC_rh (hG : GrowthBoundNew) (hR : ZeroRepulsion) :
     RH.RiemannHypothesis :=
   RH.fromMathlib
     (RHRouteC.riemannHypothesis_of_growth_and_repulsion hG hR)

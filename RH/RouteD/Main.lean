@@ -25,7 +25,7 @@ theorem self_symmetry_active :
 /-- Route D's terminal composition uses its proved real-zero theorem together
 with the source Route C growth/repulsion implication. -/
 theorem routeD_rh
-    (hG : RH.RouteC.GrowthBound)
+    (hG : RH.RouteC.GrowthBoundNew)
     (hR : RH.RouteC.ZeroRepulsion) :
     RH.RiemannHypothesis :=
   RH.RouteC.routeC_rh hG hR

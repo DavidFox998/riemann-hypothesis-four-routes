@@ -9,10 +9,12 @@ open Filter
 
 abbrev RiemannHypothesisStmt : Prop := _root_.RiemannHypothesis
 
--- GrowthBound / ZeroRepulsion are imported from RH.Core.Sockets (wiring
--- landing, 2026-12-01). The definitions live in Core only; the in-file
--- copies that stood here were deleted in that landing, character-identical
--- to the Core definitions (Lane 1 designated the canonical text).
+-- GrowthBound_new / ZeroRepulsion are imported from RH.Core.Sockets
+-- (wiring landing, 2026-12-01; GROWTHBOUND landing, 2026-12-02). The
+-- definitions live in Core only. A2b rewire (2026-12-02): the
+-- implication below is restated on the universal cap
+-- (∀ C : ℝ, GrowthBound_new C); the old (log t)^2 GrowthBound is
+-- deleted from Core, unreferenced.
 
 theorem exp_loglog_dominates_sq (C c₁ : ℝ) (hC : 0 < C) (hc₁ : 0 < c₁) :
     ∀ᶠ t in atTop,
@@ -45,20 +47,36 @@ theorem exp_loglog_dominates_sq (C c₁ : ℝ) (hC : 0 < C) (hc₁ : 0 < c₁) :
   exact htin
 
 theorem riemannHypothesis_of_growth_and_repulsion
-    (hG : GrowthBound) (hR : ZeroRepulsion) : RiemannHypothesisStmt := by
+    (hG : ∀ C : ℝ, GrowthBound_new C) (hR : ZeroRepulsion) :
+    RiemannHypothesisStmt := by
   intro s hs htriv hs1
   by_contra hre
   obtain ⟨c₁, hc₁, hbig⟩ := hR ⟨s, hs, hs1, htriv, hre⟩
-  obtain ⟨C, hC, hub⟩ := hG
-  obtain ⟨Ta, hTa⟩ := eventually_atTop.mp (exp_loglog_dominates_sq C c₁ hC hc₁)
-  obtain ⟨t, hBt, hge⟩ := hbig (max 2 Ta)
-  have h2 : (2 : ℝ) ≤ t := le_trans (le_max_left _ _) hBt
-  have hTat : Ta ≤ t := le_trans (le_max_right _ _) hBt
-  have hub' := hub t h2
-  have hcmp := hTa t hTat
-  exact absurd (lt_of_le_of_lt (le_trans hge hub') hcmp) (lt_irrefl _)
+  have hcap : ∀ᶠ (t : ℝ) in atTop, Complex.abs (riemannZeta (1 / 2 + (t : ℂ) * Complex.I))
+      ≤ Real.exp (c₁ / 2 * Real.log t / Real.log (Real.log t)) := hG (c₁ / 2)
+  obtain ⟨Ta, hTa⟩ := eventually_atTop.mp hcap
+  obtain ⟨t, hBt, hge⟩ := hbig (max Ta (Real.exp (Real.exp 1)))
+  have hTat : Ta ≤ t := le_trans (le_max_left _ _) hBt
+  have h3 : Real.exp (Real.exp 1) ≤ t := le_trans (le_max_right _ _) hBt
+  have hub' := hTa t hTat
+  have hlogt : (1 : ℝ) < Real.log t := by
+    have h2 : Real.exp 1 ≤ Real.log t := by
+      have h1 : Real.log (Real.exp (Real.exp 1)) = Real.exp 1 := Real.log_exp _
+      rw [← h1]
+      exact Real.log_le_log (Real.exp_pos _) h3
+    exact lt_of_lt_of_le (Real.one_lt_exp_iff.mpr zero_lt_one) h2
+  have hll : (0 : ℝ) < Real.log (Real.log t) := Real.log_pos hlogt
+  have hlt : c₁ / 2 * Real.log t / Real.log (Real.log t)
+      < c₁ * Real.log t / Real.log (Real.log t) :=
+    (div_lt_div_iff_of_pos_right hll).mpr
+      (mul_lt_mul_of_pos_right (by linarith : c₁ / 2 < c₁)
+        (by linarith : (0 : ℝ) < Real.log t))
+  have hexp : Real.exp (c₁ / 2 * Real.log t / Real.log (Real.log t))
+      < Real.exp (c₁ * Real.log t / Real.log (Real.log t)) :=
+    Real.exp_lt_exp.mpr hlt
+  exact absurd (lt_of_le_of_lt (le_trans hge hub') hexp) (lt_irrefl _)
 
-def RouteC_Bridge : Prop := GrowthBound ∧ ZeroRepulsion
+def RouteC_Bridge : Prop := (∀ C : ℝ, GrowthBound_new C) ∧ ZeroRepulsion
 
 theorem RH_from_route_c (h : RouteC_Bridge) : RiemannHypothesisStmt :=
   riemannHypothesis_of_growth_and_repulsion h.1 h.2
