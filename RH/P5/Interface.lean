@@ -1,5 +1,5 @@
 import RH.Core
-import Towers.RH.Formalized.Certificates
+import RH.Bridge.Certificates
 
 namespace RH.P5
 
