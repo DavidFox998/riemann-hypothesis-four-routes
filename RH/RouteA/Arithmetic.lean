@@ -128,6 +128,7 @@ theorem weyl_coeff_143 : (56 : ℚ) / 4 = 14 := by norm_num
     is the key constant; see Threshold.lean. -/
 def S4 : Finset ℕ := {2, 3, 19, 191}
 
+set_option maxRecDepth 8192 in
 /-- **s4_members_prime** (PROVED, decide):
     Every element of S4 is prime. -/
 theorem s4_members_prime : ∀ p ∈ S4, Nat.Prime p := by decide
