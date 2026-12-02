@@ -11,8 +11,19 @@ require mathlib from git
 lean_lib RHCore where
   roots := #[`RH.Core]
 
--- RouteASource removed 2026-10-09: its only root (RiemannArakelovPositivity)
--- was quarantined (see QUARANTINE.md); Route A has no honest Lean source left.
+-- Route A lane lib (Lane 6 copy-in 2026-12-01; wired by REPAIR-AB).
+-- The 2026-10-09 note here said Route A had no honest Lean source left;
+-- that described the old filing tree and was superseded by Lane 6: the
+-- ArakelovRH chain now lives in RH/RouteA/ArakelovRH, the Bost-Connes
+-- gate files in RH/RouteA/BostConnes.
+lean_lib RHRouteA where
+  srcDir := "RH/RouteA"
+  roots := #[`ArakelovRH.C01_Arakelov, `ArakelovRH.C02_Modularity,
+    `ArakelovRH.C03_Positivity, `ArakelovRH.C04_HeightBound, `ArakelovRH.C05_Discriminant,
+    `ArakelovRH.C06_BostConnes, `ArakelovRH.C08_Positivity, `ArakelovRH.C11_ArakelovPairing,
+    `ArakelovRH.C14_SpectralGap, `ArakelovRH.Scaffold.AbbesUllmo, `ArakelovRH.Master,
+    `ArakelovRH.C07_RHCombinator, `BostConnes.Arithmetic, `BostConnes.Threshold,
+    `BostConnes.C06_ZetaControl, `BostConnes.GateM1Certificate]
 
 lean_lib RouteBSource where
   srcDir := "upstream/RouteB/lean"
@@ -45,8 +56,17 @@ lean_lib RHP5 where
 lean_lib RHBridge where
   roots := #[`RH.Bridge.Certificates, `RH.Bridge.C01_Arakelov]
 
+-- Route B lane lib (Lane 5 copy-in 2026-12-01; wired by REPAIR-AB):
+-- builds the RH/RouteB lane copy as RH.RouteB.Langlands.Descent,
+-- alongside the upstream staging copy (RouteBSource, Langlands.Descent).
+lean_lib RHRouteB where
+  roots := #[`RH.RouteB.Langlands.Descent]
+
 -- 2026-10-09 roadmap phase1: RHRouteA / RHRouteB wrappers quarantined
 -- (their source files proved deceptive RH-claim artifacts; see QUARANTINE.md).
+-- REPAIR-AB (2026-12-01): the names RHRouteA / RHRouteB now belong to the
+-- lane libs above, which build the Lane 6 / Lane 5 copies; the quarantined
+-- 2026-10-09 wrappers remain quarantined and are not these libs.
 
 lean_lib RHRouteC where
   roots := #[`RH.RouteC]
