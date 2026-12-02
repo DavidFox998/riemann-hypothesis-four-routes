@@ -3,7 +3,7 @@
 -/
 -- Family/BrothersAnalysis.lean
 -- Analysis of brothers_35 from Brothers1419: Nodup, mod 211, popcount-6, 3 primes, leader 1419
-import Family.Brothers1419
+import RH.RouteD.Family.Brothers1419
 
 namespace Eutheos
 namespace BrothersAnalysis

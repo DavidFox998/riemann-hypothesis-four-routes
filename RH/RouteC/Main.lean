@@ -1,5 +1,5 @@
 import RH.Core
-import growthbound
+import RH.RouteC.growthbound
 
 namespace RH.RouteC
 

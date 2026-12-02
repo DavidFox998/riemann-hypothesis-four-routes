@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
+import RH.Core.Sockets
 
 namespace RHRouteC
 
@@ -8,15 +9,10 @@ open Filter
 
 abbrev RiemannHypothesisStmt : Prop := _root_.RiemannHypothesis
 
-def GrowthBound : Prop :=
-  ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 2 ≤ t →
-    Complex.abs (riemannZeta (1 / 2 + (t : ℂ) * Complex.I)) ≤ C * (Real.log t) ^ 2
-
-def ZeroRepulsion : Prop :=
-  (∃ ρ : ℂ, riemannZeta ρ = 0 ∧ ρ ≠ 1 ∧ (¬ ∃ n : ℕ, ρ = -2 * (n + 1)) ∧ ρ.re ≠ 1 / 2) →
-    ∃ c₁ : ℝ, 0 < c₁ ∧ ∀ B : ℝ, ∃ t : ℝ, B ≤ t ∧
-      Real.exp (c₁ * Real.log t / Real.log (Real.log t))
-        ≤ Complex.abs (riemannZeta (1 / 2 + (t : ℂ) * Complex.I))
+-- GrowthBound / ZeroRepulsion are imported from RH.Core.Sockets (wiring
+-- landing, 2026-12-01). The definitions live in Core only; the in-file
+-- copies that stood here were deleted in that landing, character-identical
+-- to the Core definitions (Lane 1 designated the canonical text).
 
 theorem exp_loglog_dominates_sq (C c₁ : ℝ) (hC : 0 < C) (hc₁ : 0 < c₁) :
     ∀ᶠ t in atTop,
