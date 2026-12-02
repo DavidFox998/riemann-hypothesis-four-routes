@@ -19,3 +19,13 @@ Notes:
 Notes:
 - Route C is not yet rewired to the Core sockets (`RH/Core/Sockets.lean`): the copied file keeps its own in-file socket definitions and imports, exactly as copied. Wiring is a separate lane.
 - `RH/RouteC/Main.lean` (the adapted layer: `RH.RouteC.routeC_rh` via the canonical predicate) already lived in the lane directory before Lane 2; it was not a copy target of this lane and is unchanged.
+
+## Lane 3 — Route D copy-in (2026-12-01, copy-only; repair is a separate landing)
+
+- `SiegelZeroFreeElementary.lean` (eta pair-sum positivity) — source repo riemann-hypothesis-four-routes, source file `upstream/RouteD/Siegel/SiegelZeroFreeElementary.lean` lines 1–115, source commit `7ab710307f1f5a525be3619197de2ba43cc08fd6` — landed at `RH/RouteD/SiegelZeroFreeElementary.lean`, Lane 3, copy verbatim (byte-identical), 2026-12-01 — gate status: trio-only, citable (`SiegelElementary.eta_pos`).
+- `SelfSymmetry/Core.lean` (self-symmetry certificate) — source file `upstream/RouteD/SelfSymmetry/Core.lean` lines 1–39, source commit `7ab710307f1f5a525be3619197de2ba43cc08fd6` — landed at `Quarantine/SelfSymmetry/Core.lean`, Lane 3, copy verbatim (byte-identical), 2026-12-01 — gate status: **QUARANTINE** — Class A; its component theorems are proved by `native_decide` and `self_symmetry_clean` depends on `Lean.ofReduceBool`. Leaves Quarantine only after the Class A repair (native_decide → kernel decide, separate landing) and a trio-only re-print.
+- `Family/Brothers1419.lean` lines 1–66, `Family/BrothersAnalysis.lean` lines 1–60, `Family/GapHamming.lean` lines 1–51 — source files under `upstream/RouteD/Family/`, source commit `7ab710307f1f5a525be3619197de2ba43cc08fd6` — landed at `Quarantine/Family/`, Lane 3, copy verbatim (byte-identical), 2026-12-01 — gate status: **QUARANTINE** — dependency closure of `SelfSymmetry/Core.lean` (it imports exactly these three); same Class A native_decide taint, same repair landing.
+
+Notes:
+- Route D is not yet rewired: `RH/RouteD/Main.lean` (pre-existing in the lane, unchanged) still imports the upstream copies. Wiring is a separate lane.
+- The repair of the quarantined self-symmetry set is NOT part of this lane; this lane is copy-only.
