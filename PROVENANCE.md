@@ -120,3 +120,6 @@ Notes:
 
 ## REPAIR-AB — Route A/B lib coverage wiring (2026-12-01)
 Fired by David as FIRE REPAIR-AB (Route A/B wiring), distinct from the Arithmetic FIRE REPAIR merged at b8d2433. Route A lane files moved to RH/RouteA/ArakelovRH/… via git mv, contents untouched, module names unchanged (ArakelovRH.*); Bost-Connes gate files moved to RH/RouteA/BostConnes/… via git mv, contents untouched (BostConnes.*); new lib RHRouteA (srcDir "RH/RouteA") rooted at the Master chain terminals + the four Bost-Connes gate modules; new lib RHRouteB rooted at RH.RouteB.Langlands.Descent — the Lane 5 copy now builds as its own module alongside the upstream staging copy (RouteBSource). Two stale lakefile comments corrected (the "Route A has no honest Lean source left" note and the RHRouteA/RHRouteB wrapper note). No theorem touched; no file content edited except lakefile.lean and this file.
+
+## LICENSE (2026-12-01)
+LICENSE, 2026-12-01: MIT LICENSE added at repo root, matching deposits, no code touched.
