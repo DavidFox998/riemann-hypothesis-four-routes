@@ -10,37 +10,45 @@ namespace BrothersAnalysis
 
 -- Re-verify Nodup (renamed so we don't collide with Eutheos.brothers_Nodup in Brothers1419)
 theorem brothers_35_Nodup : brothers_35.Nodup := by
-  native_decide
+  decide
 
 -- All brothers ≡ 153 mod 211
 theorem brothers_all_153_mod_211 :
     brothers_35.all (fun b => b % 211 = 153) = true := by
-  native_decide
+  decide
 
 -- All brothers have exactly 6 set bits (popcount = 6)
+set_option maxRecDepth 8192 in
 theorem brothers_all_popcount_6 :
     brothers_35.all (fun b => (Nat.bits b).count true = 6) = true := by
-  native_decide
+  simp only [popcount_eq]
+  decide
 
 def prime_brothers : List Nat := [5639, 9859, 44041]
 def composite_brothers : List Nat := brothers_35.filter (fun b => b ∉ prime_brothers)
 
 theorem prime_brothers_prime : prime_brothers.all Nat.Prime = true := by
-  native_decide
+  rw [List.all_eq_true]
+  intro b hb
+  simp only [prime_brothers, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hb
+  rcases hb with rfl | rfl | rfl
+  · norm_num
+  · norm_num
+  · norm_num
 
 theorem prime_brothers_count : prime_brothers.length = 3 := rfl
 
 theorem composite_count : composite_brothers.length = 32 := by
-  native_decide
+  decide
 
 theorem leader_1419 : brothers_35.min? = some 1419 := by
-  native_decide
+  decide
 
 theorem leader_is_morningstar : 3 * 11 * 43 = 1419 := by
   rfl
 
 theorem leader_in_brothers : 1419 ∈ brothers_35 := by
-  native_decide
+  decide
 
 -- Final clean conjunction - use tactic block, not term-mode tuple
 theorem brothers_analysis_clean :
@@ -49,12 +57,12 @@ theorem brothers_analysis_clean :
     prime_brothers.length = 3 ∧
     brothers_35.min? = some 1419 := by
   constructor
-  · native_decide
+  · decide
   constructor
-  · native_decide
+  · decide
   constructor
   · rfl
-  · native_decide
+  · decide
 
 end BrothersAnalysis
 end Eutheos
