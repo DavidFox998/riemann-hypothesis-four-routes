@@ -47,13 +47,13 @@ theorem exp_loglog_dominates_sq (C c₁ : ℝ) (hC : 0 < C) (hc₁ : 0 < c₁) :
   exact htin
 
 theorem riemannHypothesis_of_growth_and_repulsion
-    (hG : ∀ C : ℝ, GrowthBound_new C) (hR : ZeroRepulsion) :
+    (hG : ∀ C : ℝ, 0 < C → GrowthBound_new C) (hR : ZeroRepulsion) :
     RiemannHypothesisStmt := by
   intro s hs htriv hs1
   by_contra hre
   obtain ⟨c₁, hc₁, hbig⟩ := hR ⟨s, hs, hs1, htriv, hre⟩
   have hcap : ∀ᶠ (t : ℝ) in atTop, Complex.abs (riemannZeta (1 / 2 + (t : ℂ) * Complex.I))
-      ≤ Real.exp (c₁ / 2 * Real.log t / Real.log (Real.log t)) := hG (c₁ / 2)
+      ≤ Real.exp (c₁ / 2 * Real.log t / Real.log (Real.log t)) := hG (c₁ / 2) (half_pos hc₁)
   obtain ⟨Ta, hTa⟩ := eventually_atTop.mp hcap
   obtain ⟨t, hBt, hge⟩ := hbig (max Ta (Real.exp (Real.exp 1)))
   have hTat : Ta ≤ t := le_trans (le_max_left _ _) hBt
@@ -76,7 +76,7 @@ theorem riemannHypothesis_of_growth_and_repulsion
     Real.exp_lt_exp.mpr hlt
   exact absurd (lt_of_le_of_lt (le_trans hge hub') hexp) (lt_irrefl _)
 
-def RouteC_Bridge : Prop := (∀ C : ℝ, GrowthBound_new C) ∧ ZeroRepulsion
+def RouteC_Bridge : Prop := (∀ C : ℝ, 0 < C → GrowthBound_new C) ∧ ZeroRepulsion
 
 theorem RH_from_route_c (h : RouteC_Bridge) : RiemannHypothesisStmt :=
   riemannHypothesis_of_growth_and_repulsion h.1 h.2

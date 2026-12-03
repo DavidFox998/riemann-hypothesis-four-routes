@@ -3,7 +3,7 @@ import RH.RouteC.growthbound
 
 namespace RH.RouteC
 
-abbrev GrowthBoundNew : Prop := ∀ C : ℝ, RHRouteC.GrowthBound_new C
+abbrev GrowthBoundNew : Prop := ∀ C : ℝ, 0 < C → RHRouteC.GrowthBound_new C
 abbrev ZeroRepulsion : Prop := RHRouteC.ZeroRepulsion
 
 /-- Route C's substantive asymptotic domination theorem. -/
