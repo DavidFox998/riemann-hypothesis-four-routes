@@ -141,3 +141,6 @@ A2B, 2026-12-02: Routes C and D rewired to GrowthBound_new — Route C implicati
 
 ## CAP-CHECK (2026-12-02)
 CAP-CHECK, 2026-12-02: literature check only, no math proved, no code touched, verdict (c) — cap as stated (∀ C : ℝ) too strong: C ≤ 0 instances refuted by the Hardy–Littlewood second moment, hypothesis unsatisfiable, re-balance specified to ∀ C > 0 (status then open, gap a full log log t in the exponent), best proved bound Bourgain 2017, ζ(1/2+it) ≪ t^(13/84+ε).
+
+## RESTATEMENT (2026-12-02)
+RESTATEMENT, 2026-12-02: restatement gate only, no math proved, no code touched, Route C first, CAP-CHECK record 68f5017e5189053fc9f19cccc35bdd824bf12586. Restates Route C from the merged CAP-CHECK verdict; PROPOSED quantifier repair (∀ C > 0) recorded in RESTATEMENT.md only, not in build; ∃ C > 0 discrepancy flagged for David's ruling.
