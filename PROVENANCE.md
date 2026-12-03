@@ -144,3 +144,6 @@ CAP-CHECK, 2026-12-02: literature check only, no math proved, no code touched, v
 
 ## RESTATEMENT (2026-12-02)
 RESTATEMENT, 2026-12-02: restatement gate only, no math proved, no code touched, Route C first, CAP-CHECK record 68f5017e5189053fc9f19cccc35bdd824bf12586. Restates Route C from the merged CAP-CHECK verdict; PROPOSED quantifier repair (∀ C > 0) recorded in RESTATEMENT.md only, not in build; ∃ C > 0 discrepancy flagged for David's ruling.
+
+## REBALANCE (2026-12-02)
+REBALANCE, 2026-12-02: quantifier repair ∀ C : ℝ → ∀ C > 0 in 3 places (implication, RouteC_Bridge, GrowthBoundNew abbrev), ruling ∀ C > 0 per RESTATEMENT merge bd760a5; Amendment R1 approved by David — one argument (half_pos hc₁) added at the single cap application in the implication's proof (growthbound.lean), no tactic changes, proof logic unchanged; the ∀ C form no longer exists in the Route C/D statements, the repaired hypothesis is satisfiable and open per CAP-CHECK.
